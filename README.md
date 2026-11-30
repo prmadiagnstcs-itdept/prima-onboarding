@@ -4,13 +4,14 @@ The page the client sees is plain HTML, CSS and JS at the root of this folder (`
 
 ## 1. Set up the Google Sheet (5 minutes)
 
-1. Create a new Google Sheet, e.g. "Prima Onboarding Responses".
-2. In the Sheet, go to **Extensions › Apps Script**. Delete the sample code and paste all of `apps-script/Code.gs`. Save.
-3. Click **Deploy › New deployment**, click the gear icon, and choose **Web app**:
+1. Signed in to the Google account that should own the answers, create a new Google Sheet, e.g. "Prima Onboarding Responses".
+2. In the Sheet, go to **Extensions › Apps Script**. Delete the sample code and paste all of `apps-script/Code.gs`. To get the "client tapped Send" email somewhere other than the Sheet owner's inbox, type that address in `NOTIFY_EMAIL` at the top. Save.
+3. Pick **setup** in the toolbar and click **Run**, then approve the permissions (Advanced › Go to project › Allow).
+4. Click **Deploy › New deployment**, click the gear icon, and choose **Web app**:
    - Execute as: **Me**
    - Who has access: **Anyone**
-4. Click **Deploy**, allow the permissions (it asks for Sheets and email access), and copy the **Web app URL** (it ends in `/exec`).
-5. Paste that URL into `config.js` as `ENDPOINT: "https://script.google.com/macros/s/…/exec"`.
+5. Click **Deploy**, allow the permissions (it asks for Sheets and email access), and copy the **Web app URL** (it ends in `/exec`).
+6. Paste that URL into `config.js` as `ENDPOINT: "https://script.google.com/macros/s/…/exec"`.
 
 The "Responses" tab and its column headers are created automatically the first time she answers. Each question becomes a column, and each draft gets a "reaction" column and a "comment" column.
 

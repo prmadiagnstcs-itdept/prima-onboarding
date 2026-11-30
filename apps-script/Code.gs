@@ -7,6 +7,7 @@
 const SHEET_NAME = 'Responses';
 const BASE_HEADERS = ['Response ID', 'Started', 'Last saved', 'Status'];
 const NOTIFY_ON_SUBMIT = true;   // emails the Sheet owner when the client taps Send
+const NOTIFY_EMAIL = '';         // who gets that email; leave empty to email the Sheet owner
 const MAX_FIELDS = 120, MAX_KEY = 200, MAX_VALUE = 5000;
 
 function doPost(e) {
@@ -84,7 +85,7 @@ function clean_(v) {
 
 function notify_(sh, row) {
   try {
-    const to = Session.getEffectiveUser().getEmail();
+    const to = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
     if (!to) return;
     MailApp.sendEmail(to, 'Prima sent their onboarding answers',
       'Prima just tapped Send on the onboarding page.\nOpen the sheet: ' + sh.getParent().getUrl() + '#gid=' + sh.getSheetId() + '&range=A' + row);
