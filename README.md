@@ -35,6 +35,6 @@ This repo is published with GitHub Pages from the `main` branch. After you chang
 
 ## Photo credits
 
-The draft graphics use free photos from [Pexels](https://www.pexels.com/license/), used as stand-ins only: 5206949, 9574324, 16388112, 8088852, 20100299, 3735705, 6622518. Final posts will use photos from the on-site shoot.
+The draft graphics use free photos from [Pexels](https://www.pexels.com/license/), used as stand-ins only: 5206949, 9574324, 16388112, 8088852, 20100299, 3735705, 6622518. Facebook cover drafts: 704219, 6057148. Final posts will use photos from the on-site shoot.
 
 The PhilHealth YAKAP logo is cropped from PhilHealth's official YAKAP page banner (philhealth.gov.ph/yakap). Before final posts, check PhilHealth's YAKAP signage guidelines (Advisory 2026-0020).

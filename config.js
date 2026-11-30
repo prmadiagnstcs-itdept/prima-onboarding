@@ -5,6 +5,8 @@ window.PRIMA_CONFIG = {
 
   // Campaigns shown in Part 3, in this order. Each draft below names its group.
   GROUPS: [
+    { id: "fbpage", title: "Facebook page makeover for December",
+      plan: "A holiday profile picture and a new cover that says what Prima offers, where you are and how to book. Your current cover shows only a cropped logo. Pick the cover you like. In January we switch to a clean year-round profile picture." },
     { id: "promos", title: "Lab promos and packages",
       plan: "Turn \"message us\" into clear offers. One featured promo, a price list and a package each month, so people know what they get before they message." },
     { id: "ape", title: "Company APE and partners",
@@ -18,6 +20,10 @@ window.PRIMA_CONFIG = {
   // To add a draft: put the image(s) in /drafts and add a line here.
   // A carousel uses imgs: [...] with one image per slide.
   DRAFTS: [
+    { id: "fb1", group: "fbpage", title: "Cover option 1: Happy Holidays", why: "Warm pine and lights, with services, address and phone. Shown with the December profile picture.", img: "drafts/FB-mockup-1.jpg" },
+    { id: "fb2", group: "fbpage", title: "Cover option 2: Prima blue",     why: "Brand blue with pine and pine cones; says Prima is the one-stop diagnostic center in Biñan.",       img: "drafts/FB-mockup-2.jpg" },
+    { id: "fb3", group: "fbpage", title: "Profile picture from January",   why: "The official logo, bigger and clearer than today, so it's readable in comments and chats.",         img: "drafts/FB-pfp-yearround-card.jpg" },
+
     { id: "a01", group: "promos", title: "Promo price post",     why: "One test, big price, clear savings. For monthly lab promos.", img: "drafts/A01-PromoHero.jpg" },
     { id: "a02", group: "promos", title: "Lab price list",       why: "Several prices at a glance, with the old price struck out.",   img: "drafts/A02-PriceMenu.jpg" },
     { id: "b01", group: "promos", title: "Health package",       why: "Shows what's inside a package and its price.",                img: "drafts/B01-MedicalPkgHero.jpg" },
