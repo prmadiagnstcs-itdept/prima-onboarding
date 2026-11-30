@@ -32,7 +32,7 @@
     ] }
   ];
   var STEPS = [{ id: "about", n: 1, t: "About Prima" }, { id: "rules", n: 2, t: "Do's and don'ts" }, { id: "drafts", n: 3, t: "First look at the drafts" }, { id: "ops", n: 4, t: "Approvals and the shoot" }];
-  var REACT = { love: "Love it", tweak: "OK, with changes", no: "Not for Prima" };
+  var REACT = { love: "Love it", tweak: "Needs changes", no: "Not for us" };
 
   function $(s) { return document.querySelector(s); }
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }

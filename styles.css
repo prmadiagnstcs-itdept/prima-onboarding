@@ -55,7 +55,8 @@ textarea:focus,input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;background:#dfe8fa}
 .slides img{flex:0 0 100%;scroll-snap-align:start}
 .swipe{font-size:13px;font-weight:700;color:var(--blue);padding:8px 14px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:18px}
+#drafts .wrap{max-width:1240px}
 .card{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
 .card .tag{display:block;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;text-align:center;letter-spacing:.02em}
 .card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;background:#dfe8fa;cursor:zoom-in}
@@ -63,7 +64,7 @@ textarea:focus,input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 .card h3{margin:0;font-size:16px;line-height:1.25}
 .card .why{font-size:14px;color:var(--mute);margin:0}
 .react{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.react .opt{border-radius:10px;font-size:13px;padding:6px 4px}
+.react .opt{border-radius:10px;font-size:13px;line-height:1.2;padding:6px 4px}
 .react .opt[data-v=love][aria-pressed=true]{background:var(--green);border-color:var(--green)}
 .react .opt[data-v=no][aria-pressed=true]{background:var(--red);border-color:var(--red)}
 .card textarea{min-height:64px;font-size:15px}
@@ -106,10 +107,10 @@ h2{font-size:25px}
 .opt{font-size:14px;padding:8px 12px}
 .callout{padding:14px 16px;font-size:15px}
 .callout strong{font-size:17px}
-.grid{grid-template-columns:minmax(0,1fr);gap:18px}
 .card img{aspect-ratio:auto;max-height:none}
 .send .row{flex-direction:column;align-items:stretch}
 .btn{width:100%}
 }
+@media (max-width:520px){.grid{grid-template-columns:minmax(0,1fr);gap:18px}.card{max-width:420px;width:100%;justify-self:center}}
 @media (max-width:360px){.steps{grid-template-columns:minmax(0,1fr)}.react{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
