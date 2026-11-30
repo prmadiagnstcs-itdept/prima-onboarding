@@ -14,6 +14,7 @@ function doPost(e) {
   try {
     lock.waitLock(15000);
     const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (body.ping === true) { sheet_(); return json_({ ok: true, ping: true }); }   // setup check: touches the sheet, writes nothing
     const id = String(body.id || '');
     if (!/^P-[a-f0-9]{18}$/.test(id)) return json_({ ok: false, error: 'bad id' });
     const fields = (body.fields && typeof body.fields === 'object') ? body.fields : {};
@@ -49,12 +50,24 @@ function doPost(e) {
   }
 }
 
+/** Run this once from the editor (select "setup", click Run) to approve permissions and prepare the tab. */
+function setup() {
+  const sh = sheet_();
+  MailApp.getRemainingDailyQuota();   // asks for email permission now, so Send notifications work
+  SpreadsheetApp.getActiveSpreadsheet().setActiveSheet(sh);
+  SpreadsheetApp.getActiveSpreadsheet().toast('Prima onboarding is ready. Now deploy it as a web app.');
+}
+
 function doGet() { return json_({ ok: true, service: 'Prima onboarding' }); }
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_NAME);
-  if (!sh) sh = ss.insertSheet(SHEET_NAME);
+  if (!sh) {
+    const sheets = ss.getSheets();
+    // reuse the blank first tab of a new spreadsheet instead of leaving an empty "Sheet1"
+    sh = (sheets.length === 1 && sheets[0].getLastRow() === 0) ? sheets[0].setName(SHEET_NAME) : ss.insertSheet(SHEET_NAME);
+  }
   if (sh.getLastRow() === 0) {
     sh.getRange(1, 1, 1, BASE_HEADERS.length).setValues([BASE_HEADERS]).setFontWeight('bold');
     sh.setFrozenRows(1); sh.setFrozenColumns(1);
