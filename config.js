@@ -1,7 +1,7 @@
 // Paste your Google Apps Script web app URL here (ends in /exec).
 // Leave it empty to test the page: answers then stay on this device only.
 window.PRIMA_CONFIG = {
-  ENDPOINT: "",
+  ENDPOINT: "https://script.google.com/macros/s/AKfycbxNdyW_6jeYAKdO3RpcHtfq3QDtdMM944ySob0zr5e4hUwiBfKfVHnOGQua1nfIu7IuAg/exec",
 
   // Campaigns shown in Part 3, in this order. Each draft below names its group.
   GROUPS: [
