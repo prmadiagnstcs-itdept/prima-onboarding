@@ -57,10 +57,24 @@
   function partHTML(p) { return '<section class="part band" id="' + p.id + '"><div class="wrap"><h2>' + p.n + ". " + esc(p.title) + '</h2><p class="sub">' + esc(p.sub) + '</p><div class="qs">' + p.qs.map(qHTML).join("") + "</div></div></section>"; }
   $("#partsA").innerHTML = PARTS.slice(0, 2).map(partHTML).join("");
   $("#partsB").innerHTML = partHTML(PARTS[2]);
-  $("#draftGrid").innerHTML = DRAFTS.map(function (d) {
-    return '<article class="card"><span class="tag">Draft only · not the final design</span><img src="' + esc(d.img) + '" alt="Draft: ' + esc(d.title) + '" loading="lazy"><div class="b"><h3>' + esc(d.title) + "</h3>" + (d.why ? '<p class="why">' + esc(d.why) + "</p>" : "") +
+  function mediaHTML(d) {
+    var imgs = d.imgs || [d.img];
+    if (imgs.length === 1) return '<img src="' + esc(imgs[0]) + '" alt="Draft: ' + esc(d.title) + '" loading="lazy">';
+    return '<div class="slides" tabindex="0" aria-label="' + esc(d.title) + ', ' + imgs.length + ' slides. Swipe to see more.">' + imgs.map(function (src, i) {
+      return '<img src="' + esc(src) + '" alt="Draft: ' + esc(d.title) + ', slide ' + (i + 1) + ' of ' + imgs.length + '" loading="lazy">';
+    }).join("") + '</div><div class="swipe">Carousel · ' + imgs.length + ' slides · swipe →</div>';
+  }
+  function cardHTML(d) {
+    return '<article class="card"><span class="tag">Draft only · not the final design</span>' + mediaHTML(d) + '<div class="b"><h3>' + esc(d.title) + "</h3>" + (d.why ? '<p class="why">' + esc(d.why) + "</p>" : "") +
       '<div class="react" role="group" aria-label="Your reaction to ' + esc(d.title) + '">' + Object.keys(REACT).map(function (v) { return '<button type="button" class="opt" data-id="' + esc(d.id) + '" data-v="' + v + '" aria-pressed="false">' + REACT[v] + "</button>"; }).join("") + "</div>" +
       '<textarea data-note="' + esc(d.id) + '" aria-label="Comments on ' + esc(d.title) + '" placeholder="What would you change? (optional)"></textarea></div></article>';
+  }
+  var GROUPS = CFG.GROUPS || [{ id: "", title: "", plan: "" }];
+  $("#draftGrid").innerHTML = GROUPS.map(function (g) {
+    var items = DRAFTS.filter(function (d) { return (d.group || "") === g.id; });
+    if (!items.length) return "";
+    return '<div class="campaign">' + (g.title ? '<h3 class="ctitle">' + esc(g.title) + "</h3>" : "") + (g.plan ? '<p class="plan"><b>Our plan:</b> ' + esc(g.plan) + "</p>" : "") +
+      '<div class="grid">' + items.map(cardHTML).join("") + "</div></div>";
   }).join("");
 
   function filled(v) { return Array.isArray(v) ? v.length > 0 : String(v == null ? "" : v).trim() !== ""; }
